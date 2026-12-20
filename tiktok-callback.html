@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autorización de TikTok — Chistes Automáticos</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 680px; margin: 48px auto; padding: 0 20px; line-height: 1.6; color: #1d1d1f; }
+    code { background: #f2f2f2; padding: 2px 6px; border-radius: 4px; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h1>Autorización de TikTok</h1>
+  <p>Esta página recibe la respuesta de TikTok después de autorizar la aplicación. No guarda nada.</p>
+  <p id="resultado">Cargando…</p>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const codigo = params.get("code");
+    const error = params.get("error");
+    const el = document.getElementById("resultado");
+    if (codigo) {
+      el.innerHTML = "Código recibido. Cópialo y pégalo en el comando de autorización:<br><code></code>";
+      el.querySelector("code").textContent = codigo;
+    } else if (error) {
+      el.textContent = "TikTok devolvió un error: " + error;
+    } else {
+      el.textContent = "No llegó ningún código. Vuelve a iniciar la autorización desde el comando.";
+    }
+  </script>
+</body>
+</html>
